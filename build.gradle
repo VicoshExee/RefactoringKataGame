@@ -1,7 +1,7 @@
 plugins {
     id 'java'
     id "jacoco"
-    id 'info.solidsoft.pitest' version '1.7.4'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 group = 're.forestier.edu'
@@ -15,7 +15,6 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.3.1'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.3.1'
-    testImplementation 'org.pitest:pitest-junit5-plugin:0.12'
     testImplementation("com.approvaltests:approvaltests:15.6.0")
     implementation 'org.hamcrest:hamcrest:2.2'
     implementation("org.freemarker:freemarker:2.3.30")
@@ -25,10 +24,16 @@ test {
     useJUnitPlatform()
 }
 
+// ---------- Mutation testing (PIT) ----------
+
+pitest {
+    junit5PluginVersion = '1.2.1'                  // compatible Java 21
+    targetClasses = ['re.forestier.edu.rpg.*']     // on ne mute pas Main
+    timestampedReports = false                     // rapport toujours au même endroit
+}
+
 // ---------- Couverture JaCoCo ----------
 
-// Main n'est pas à tester (consigne du sujet) : on l'exclut des calculs
-def exclusions = ['re/forestier/edu/Main.class']
 
 jacocoTestReport {
     dependsOn test
@@ -38,7 +43,7 @@ jacocoTestReport {
     }
     afterEvaluate {
         classDirectories.setFrom(files(classDirectories.files.collect {
-            fileTree(dir: it, exclude: exclusions)
+            fileTree(dir: it, exclude: 're/forestier/edu/Main.class')
         }))
     }
 }
@@ -47,7 +52,7 @@ jacocoTestCoverageVerification {
     dependsOn test
     afterEvaluate {
         classDirectories.setFrom(files(classDirectories.files.collect {
-            fileTree(dir: it, exclude: exclusions)
+            fileTree(dir: it, exclude: 're/forestier/edu/Main.class')
         }))
     }
     violationRules {
@@ -66,5 +71,5 @@ jacocoTestCoverageVerification {
     }
 }
 
-// "./gradlew check" lance les tests ET vérifie les seuils
+
 check.dependsOn jacocoTestCoverageVerification

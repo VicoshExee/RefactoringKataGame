@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 class UpdatePlayerTest {
 
@@ -104,6 +106,20 @@ class UpdatePlayerTest {
         player p = joueurAvecPv("DWARF", 0, 100);
         UpdatePlayer.majFinDeTour(p);
         assertThat(p.currenthealthpoints, is(0));
+    }
+
+    @Test
+    void majFinDeTour_joueurKO_afficheUnMessage() {
+        PrintStream consoleOriginale = System.out;
+        ByteArrayOutputStream sortie = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(sortie));   // on capture la console
+        try {
+            player p = joueurAvecPv("DWARF", 0, 100);
+            UpdatePlayer.majFinDeTour(p);
+        } finally {
+            System.setOut(consoleOriginale);      // on la remet toujours en place
+        }
+        assertThat(sortie.toString(), containsString("Le joueur est KO !"));
     }
 
     @Test

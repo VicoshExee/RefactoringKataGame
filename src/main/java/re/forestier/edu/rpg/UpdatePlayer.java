@@ -2,20 +2,21 @@ package re.forestier.edu.rpg;
 
 import java.util.Map;
 import java.util.Random;
+import java.util.List;
 
 public class UpdatePlayer {
 
     private static final Random RANDOM = new Random();
 
-    private static final String[] OBJECT_LIST = {
-        "Lookout Ring : Prevents surprise attacks",
-        "Scroll of Stupidity : INT-2 when applied to an enemy",
-        "Draupnir : Increases XP gained by 100%",
-        "Magic Charm : Magic +10 for 5 rounds",
-        "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?",
-        "Combat Edge : Well, that's an edge",
-        "Holy Elixir : Recover your HP"
-    };
+    private static final List<Item> OBJECT_LIST = List.of(
+        new Item("Lookout Ring", "Prevents surprise attacks", 1, 40),
+        new Item("Scroll of Stupidity", "INT-2 when applied to an enemy", 1, 20),
+        new Item("Draupnir", "Increases XP gained by 100%", 2, 100),
+        new Item("Magic Charm", "Magic +10 for 5 rounds", 1, 30),
+        new Item("Rune Staff of Curse", "May burn your ennemies... Or yourself. Who knows?", 4, 60),
+        new Item("Combat Edge", "Well, that's an edge", 3, 45),
+        new Item("Holy Elixir", "Recover your HP", 1, 30)
+    );
 
     private static final Map<String, Map<Integer, Map<String, Integer>>> ABILITIES_PER_CLASS_AND_LEVEL = Map.of(
         "ADVENTURER", Map.of(
@@ -70,7 +71,7 @@ public class UpdatePlayer {
             return false;
         }
 
-        player.inventory.add(OBJECT_LIST[RANDOM.nextInt(OBJECT_LIST.length)]);
+        player.inventory.add(OBJECT_LIST.get(RANDOM.nextInt(OBJECT_LIST.size())));
         player.abilities.putAll(abilitiesFor(player.getAvatarClass(), newLevel));
         return true;
     }
@@ -99,8 +100,8 @@ public class UpdatePlayer {
     private static int healAmount(Player player) {
         int current = player.currentHealthPoints;
         return switch (player.getAvatarClass()) {
-            case "DWARF" -> player.inventory.contains("Holy Elixir") ? 2 : 1;
-            case "ARCHER" -> player.inventory.contains("Magic Bow") ? (current + 1) / 8 : 1;
+            case "DWARF" -> player.hasItem("Holy Elixir") ? 2 : 1;
+            case "ARCHER" -> player.hasItem("Magic Bow") ? (current + 1) / 8 : 1;
             case "ADVENTURER" -> player.retrieveLevel() < 3 ? 1 : 2;
             default -> 0;
         };

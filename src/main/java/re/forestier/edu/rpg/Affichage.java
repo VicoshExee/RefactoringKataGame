@@ -22,8 +22,7 @@ public class Affichage {
 
         sb.append("\n\nInventaire :");
         player.inventory.forEach(item ->
-            sb.append("\n   ").append(item));
-
+            sb.append(INDENT).append(item.name()).append(" : ").append(item.description()));
         return sb.toString();
     }
 }

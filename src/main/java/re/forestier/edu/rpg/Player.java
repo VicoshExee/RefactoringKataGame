@@ -16,7 +16,7 @@ public class Player {
     protected int xp;
 
     public HashMap<String, Integer> abilities;
-    public ArrayList<String> inventory;
+    public ArrayList<Item> inventory;
 
     /**
      * XP nécessaire pour atteindre les niveaux 2 à 5.
@@ -31,7 +31,7 @@ public class Player {
      * Les capacités de niveau 1 sont copiées élément par élément pour conserver
      * l'ordre d'affichage attendu par GlobalTest.
      */
-    public Player(String playerName, String avatarName, String avatarClass, int money, ArrayList<String> inventory) {
+    public Player(String playerName, String avatarName, String avatarClass, int money, ArrayList<Item> inventory) {
         if (!VALID_CLASSES.contains(avatarClass)) {
             return;
         }
@@ -61,6 +61,10 @@ public class Player {
 
     public void addMoney(int amount) {
         money += amount;
+    }
+    
+    public boolean hasItem(String itemName) {
+        return inventory.stream().anyMatch(item -> item.name().equals(itemName) == true);
     }
 
     /**

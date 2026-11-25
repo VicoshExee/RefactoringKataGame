@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Set;
 
-public class player {
+public class Player {
     public String playerName;
     public String avatarName;
     private String avatarClass;
@@ -21,7 +21,7 @@ public class player {
     private static final int[] LEVEL_THRESHOLDS = {10, 27, 57, 111};
     private static final Set<String> VALID_CLASSES = Set.of("ARCHER", "ADVENTURER", "DWARF");
 
-    public player(String playerName, String avatarName, String avatarClass, int money, ArrayList<String> inventory) {
+    public Player(String playerName, String avatarName, String avatarClass, int money, ArrayList<String> inventory) {
         if (!VALID_CLASSES.contains(avatarClass)) {
             return;
         }

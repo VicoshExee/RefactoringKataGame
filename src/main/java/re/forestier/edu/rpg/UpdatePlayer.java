@@ -45,7 +45,7 @@ public class UpdatePlayer {
         return ABILITIES_PER_CLASS_AND_LEVEL.get(avatarClass).get(level);
     }
 
-    public static boolean addXp(player player, int xp) {
+    public static boolean addXp(Player player, int xp) {
         int currentLevel = player.retrieveLevel();
         player.xp += xp;
         int newLevel = player.retrieveLevel();
@@ -59,7 +59,7 @@ public class UpdatePlayer {
         return true;
     }
 
-    public static void majFinDeTour(player player) {
+    public static void majFinDeTour(Player player) {
         if (player.currentHealthPoints == 0) {
             System.out.println("Le joueur est KO !");
             return;
@@ -72,7 +72,7 @@ public class UpdatePlayer {
         player.currentHealthPoints = Math.min(player.currentHealthPoints, player.healthPoints);
     }
 
-    private static int healAmount(player player) {
+    private static int healAmount(Player player) {
         int current = player.currentHealthPoints;
         return switch (player.getAvatarClass()) {
             case "DWARF" -> player.inventory.contains("Holy Elixir") ? 2 : 1;

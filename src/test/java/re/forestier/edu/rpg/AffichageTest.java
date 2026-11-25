@@ -9,7 +9,7 @@ class AffichageTest {
 
     @Test
     void afficherJoueur_contientToutesLesInfos() {
-        player p = new player("Florian", "Grognak", "ARCHER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak", "ARCHER", 100, new ArrayList<>());
         p.xp = 12;
         p.inventory.add("Magic Bow");
 
@@ -25,7 +25,7 @@ class AffichageTest {
 
     @Test
     void afficherJoueur_inventaireVide_finitParInventaire() {
-        player p = new player("Florian", "Grognak", "DWARF", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak", "DWARF", 100, new ArrayList<>());
         String affichage = Affichage.afficherJoueur(p);
         assertThat(affichage, endsWith("Inventaire :"));
     }

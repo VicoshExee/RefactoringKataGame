@@ -19,8 +19,8 @@ public class UpdatePlayer {
 
     private static final Map<String, Map<Integer, Map<String, Integer>>> ABILITIES_PER_CLASS_AND_LEVEL = Map.of(
         "ADVENTURER", Map.of(
-            1, Map.of("INT", 2, "DEF", 1, "ATK", 3, "CHA", 3),
-            2, Map.of(),
+            1, Map.of("INT", 1, "DEF", 1, "ATK", 3, "CHA", 2),
+            2, Map.of("INT", 2, "CHA", 3),
             3, Map.of("ATK", 5, "ALC", 1),
             4, Map.of("DEF", 3),
             5, Map.of("VIS", 1, "DEF", 4)

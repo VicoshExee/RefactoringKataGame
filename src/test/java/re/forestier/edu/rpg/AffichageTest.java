@@ -35,4 +35,32 @@ class AffichageTest {
         assertThat(new Affichage(), notNullValue());
         assertThat(new UpdatePlayer(), notNullValue());
     }
+
+    @Test
+    void displayPlayerMarkdown_avecObjetsEtPointsDeVie() {
+        Player p = new Player("Florian", "Grognak", "ARCHER", 100, new ArrayList<>());
+        p.healthPoints = 30;
+        p.currentHealthPoints = 25;
+        p.addItem(new Item("Magic Bow", "Arc enchanté", 3, 50));
+
+        String markdown = Affichage.displayPlayerMarkdown(p);
+
+        assertThat(markdown, startsWith("# 🏹 Grognak"));
+        assertThat(markdown, containsString("> **Archer** de niveau **1**, joué par *Florian*"));
+        assertThat(markdown, containsString("| 1 | 0 | 10 XP | 25 / 30 | 100 | 3 / 67 |"));
+        assertThat(markdown, containsString(
+            "| ATK | ■■■□□ 3 |\n| CHA | ■□□□□ 1 |\n| INT | ■□□□□ 1 |\n| VIS | ■■■□□ 3 |"));
+        assertThat(markdown, endsWith("* **Magic Bow** — *Arc enchanté* (poids 3, valeur 50)"));
+    }
+
+    @Test
+    void displayPlayerMarkdown_niveauMax() {
+        Player p = new Player("Florian", "Grognak", "DWARF", 100, new ArrayList<>());
+        p.xp = 111;
+
+        String markdown = Affichage.displayPlayerMarkdown(p);
+
+        assertThat(markdown, startsWith("# 🪓 Grognak"));
+        assertThat(markdown, containsString("| Niveau max |"));
+    }
 }

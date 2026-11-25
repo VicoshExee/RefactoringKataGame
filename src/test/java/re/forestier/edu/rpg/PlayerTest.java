@@ -216,4 +216,24 @@ class PlayerTest {
         assertThat(vendu, is(false));
         assertThat(p.money, is(100));
     }
+
+    @Test
+    void xpToNextLevel_niveau1() {
+        Player p = newPlayer("ARCHER");
+        assertThat(p.xpToNextLevel(), is(10));
+    }
+
+    @Test
+    void xpToNextLevel_justeAvantLeNiveau5() {
+        Player p = newPlayer("ARCHER");
+        p.xp = 110;
+        assertThat(p.xpToNextLevel(), is(1));
+    }
+
+    @Test
+    void xpToNextLevel_niveauMax_renvoieZero() {
+        Player p = newPlayer("ARCHER");
+        p.xp = 111;
+        assertThat(p.xpToNextLevel(), is(0));
+    }
 }

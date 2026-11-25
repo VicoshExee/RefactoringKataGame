@@ -20,4 +20,13 @@ public class GlobalTest {
 
         verify(Affichage.displayPlayer(player));
     }
+    
+    @Test
+    void testAffichageMarkdown() {
+        Player player = new Player("Florian", "Gnognak le Barbare", "ADVENTURER", 200, new ArrayList<>());
+        UpdatePlayer.addXp(player, 20);
+        player.inventory = new ArrayList<>();
+
+        verify(Affichage.displayPlayerMarkdown(player));
+    }
 }

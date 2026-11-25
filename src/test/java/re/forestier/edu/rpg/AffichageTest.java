@@ -9,11 +9,11 @@ class AffichageTest {
 
     @Test
     void afficherJoueur_contientToutesLesInfos() {
-        player p = new player("Florian", "Grognak", "ARCHER", 100, new ArrayList<>());
-        p.xp = 12; // niveau 2
+        Player p = new Player("Florian", "Grognak", "ARCHER", 100, new ArrayList<>());
+        p.xp = 12;
         p.inventory.add("Magic Bow");
 
-        String affichage = Affichage.afficherJoueur(p);
+        String affichage = Affichage.displayPlayer(p);
 
         assertThat(affichage, startsWith("Joueur Grognak joué par Florian"));
         assertThat(affichage, containsString("Niveau : 2 (XP totale : 12)"));
@@ -25,14 +25,13 @@ class AffichageTest {
 
     @Test
     void afficherJoueur_inventaireVide_finitParInventaire() {
-        player p = new player("Florian", "Grognak", "DWARF", 100, new ArrayList<>());
-        String affichage = Affichage.afficherJoueur(p);
+        Player p = new Player("Florian", "Grognak", "DWARF", 100, new ArrayList<>());
+        String affichage = Affichage.displayPlayer(p);
         assertThat(affichage, endsWith("Inventaire :"));
     }
 
     @Test
     void constructeursParDefaut() {
-        // Couvre les constructeurs implicites des classes utilitaires
         assertThat(new Affichage(), notNullValue());
         assertThat(new UpdatePlayer(), notNullValue());
     }

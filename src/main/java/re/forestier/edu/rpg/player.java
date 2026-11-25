@@ -2,6 +2,7 @@ package re.forestier.edu.rpg;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Set;
 
 public class player {
     public String playerName;
@@ -18,9 +19,10 @@ public class player {
     public ArrayList<String> inventory;
 
     private static final int[] LEVEL_THRESHOLDS = {10, 27, 57, 111};
+    private static final Set<String> VALID_CLASSES = Set.of("ARCHER", "ADVENTURER", "DWARF");
 
     public player(String playerName, String avatar_name, String avatarClass, int money, ArrayList<String> inventory) {
-        if (!avatarClass.equals("ARCHER") && !avatarClass.equals("ADVENTURER") && !avatarClass.equals("DWARF") ) {
+        if (!VALID_CLASSES.contains(avatarClass)) {
             return;
         }
 
@@ -32,7 +34,7 @@ public class player {
         this.abilities = UpdatePlayer.abilitiesPerTypeAndLevel().get(AvatarClass).get(1);
     }
 
-    public String getAvatarClass () {
+    public String getAvatarClass() {
         return AvatarClass;
     }
 

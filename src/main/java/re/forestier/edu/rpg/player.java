@@ -6,13 +6,13 @@ import java.util.Set;
 
 public class player {
     public String playerName;
-    public String Avatar_name;
-    private String AvatarClass;
+    public String avatarName;
+    private String avatarClass;
 
     public Integer money;
 
-    public int healthpoints;
-    public int currenthealthpoints;
+    public int healthPoints;
+    public int currentHealthPoints;
     protected int xp;
 
     public HashMap<String, Integer> abilities;
@@ -21,22 +21,22 @@ public class player {
     private static final int[] LEVEL_THRESHOLDS = {10, 27, 57, 111};
     private static final Set<String> VALID_CLASSES = Set.of("ARCHER", "ADVENTURER", "DWARF");
 
-    public player(String playerName, String avatar_name, String avatarClass, int money, ArrayList<String> inventory) {
+    public player(String playerName, String avatarName, String avatarClass, int money, ArrayList<String> inventory) {
         if (!VALID_CLASSES.contains(avatarClass)) {
             return;
         }
 
         this.playerName = playerName;
-        Avatar_name = avatar_name;
-        AvatarClass = avatarClass;
-        this.money = Integer.valueOf(money);
+        this.avatarName = avatarName;
+        this.avatarClass = avatarClass;
+        this.money = money;
         this.inventory = inventory;
         this.abilities = new HashMap<>();
-        UpdatePlayer.abilitiesFor(AvatarClass, 1).forEach(this.abilities::put);
+        UpdatePlayer.abilitiesFor(avatarClass, 1).forEach(this.abilities::put);
     }
 
     public String getAvatarClass() {
-        return AvatarClass;
+        return avatarClass;
     }
 
     public void removeMoney(int amount) {

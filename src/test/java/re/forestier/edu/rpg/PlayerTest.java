@@ -42,7 +42,7 @@ class PlayerTest {
     void constructeur_classeValide_remplitLesChamps() {
         player p = newPlayer("DWARF");
         assertThat(p.playerName, is("Florian"));
-        assertThat(p.Avatar_name, is("Grognak"));
+        assertThat(p.avatarName, is("Grognak"));
         assertThat(p.getAvatarClass(), is("DWARF"));
         assertThat(p.money, is(100));
         assertThat(p.inventory, is(empty()));
@@ -53,7 +53,7 @@ class PlayerTest {
     void constructeur_classeInvalide_laisseLesChampsVides() {
         player p = newPlayer("GOBLIN");
         assertThat(p.playerName, nullValue());
-        assertThat(p.Avatar_name, nullValue());
+        assertThat(p.avatarName, nullValue());
         assertThat(p.getAvatarClass(), nullValue());
         assertThat(p.money, nullValue());
         assertThat(p.inventory, nullValue());

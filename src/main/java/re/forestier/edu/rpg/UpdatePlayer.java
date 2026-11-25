@@ -60,20 +60,20 @@ public class UpdatePlayer {
     }
 
     public static void majFinDeTour(player player) {
-        if (player.currenthealthpoints == 0) {
+        if (player.currentHealthPoints == 0) {
             System.out.println("Le joueur est KO !");
             return;
         }
 
-        if (player.currenthealthpoints < player.healthpoints / 2) {
-            player.currenthealthpoints += healAmount(player);
+        if (player.currentHealthPoints < player.healthPoints / 2) {
+            player.currentHealthPoints += healAmount(player);
         }
 
-        player.currenthealthpoints = Math.min(player.currenthealthpoints, player.healthpoints);
+        player.currentHealthPoints = Math.min(player.currentHealthPoints, player.healthPoints);
     }
 
     private static int healAmount(player player) {
-        int current = player.currenthealthpoints;
+        int current = player.currentHealthPoints;
         return switch (player.getAvatarClass()) {
             case "DWARF" -> player.inventory.contains("Holy Elixir") ? 2 : 1;
             case "ARCHER" -> player.inventory.contains("Magic Bow") ? (current + 1) / 8 : 1;

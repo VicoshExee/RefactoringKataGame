@@ -193,4 +193,27 @@ class PlayerTest {
         assertThat(ajoute, is(false));
         assertThat(p.inventory.size(), is(1));
     }
+
+    @Test
+    void sell_objetPresent_retireLObjetEtAjouteLaMoitieDeSaValeur() {
+        Player p = newPlayer("ARCHER");
+        Item epee = new Item("Épée", "Tranchante", 10, 20);
+        p.addItem(epee);
+
+        boolean vendu = p.sell(epee);
+
+        assertThat(vendu, is(true));
+        assertThat(p.inventory, is(empty()));
+        assertThat(p.money, is(110));
+    }
+
+    @Test
+    void sell_objetAbsent_echoue() {
+        Player p = newPlayer("ARCHER");
+
+        boolean vendu = p.sell(new Item("Épée", "Tranchante", 10, 20));
+
+        assertThat(vendu, is(false));
+        assertThat(p.money, is(100));
+    }
 }

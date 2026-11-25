@@ -14,4 +14,16 @@ class ItemTest {
         assertThat(item.weight(), is(3));
         assertThat(item.value(), is(50));
     }
+
+    @Test
+    void sellPrice_estLaMoitieDeLaValeur() {
+        Item item = new Item("Épée", "Tranchante", 10, 20);
+        assertThat(item.sellPrice(), is(10));
+    }
+
+    @Test
+    void sellPrice_valeurImpaire_arrondiALInferieur() {
+        Item item = new Item("Combat Edge", "Well, that's an edge", 3, 45);
+        assertThat(item.sellPrice(), is(22));
+    }
 }

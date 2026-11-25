@@ -192,4 +192,27 @@ class UpdatePlayerTest {
         UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(0));
     }
+
+    @Test
+    void addXp_goblinProgressionJusquAuNiveau5() {
+        Player p = newPlayer("GOBLIN");
+        UpdatePlayer.addXp(p, 10);
+        assertThat(p.abilities.get("ATK"), is(3));
+        assertThat(p.abilities.get("ALC"), is(4));
+        UpdatePlayer.addXp(p, 17);
+        assertThat(p.abilities.get("VIS"), is(1));
+        UpdatePlayer.addXp(p, 30);
+        assertThat(p.abilities.get("DEF"), is(1));
+        UpdatePlayer.addXp(p, 54);
+        assertThat(p.abilities.get("DEF"), is(2));
+        assertThat(p.abilities.get("ATK"), is(4));
+        assertThat(p.abilities.get("INT"), is(2));
+    }
+
+    @Test
+    void majFinDeTour_goblinSousLaMoitie_nEstPasSoigne() {
+        Player p = joueurAvecPv("GOBLIN", 40, 100);
+        UpdatePlayer.endofTurn(p);
+        assertThat(p.currentHealthPoints, is(40));
+    }
 }

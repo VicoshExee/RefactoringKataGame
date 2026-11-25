@@ -51,7 +51,7 @@ class PlayerTest {
 
     @Test
     void constructeur_classeInvalide_laisseLesChampsVides() {
-        Player p = newPlayer("GOBLIN");
+        Player p = newPlayer("NEUILLE");
         assertThat(p.playerName, nullValue());
         assertThat(p.avatarName, nullValue());
         assertThat(p.getAvatarClass(), nullValue());
@@ -138,5 +138,14 @@ class PlayerTest {
         Player p = newPlayer("ARCHER");
         p.xp = 42;
         assertThat(p.getXp(), is(42));
+    }
+
+    @Test
+    void constructeur_goblin_capacitesNiveau1() {
+        Player p = newPlayer("GOBLIN");
+        assertThat(p.abilities.get("INT"), is(2));
+        assertThat(p.abilities.get("ATK"), is(2));
+        assertThat(p.abilities.get("ALC"), is(1));
+        assertThat(p.abilities.size(), is(3));
     }
 }

@@ -31,7 +31,8 @@ public class player {
         AvatarClass = avatarClass;
         this.money = Integer.valueOf(money);
         this.inventory = inventory;
-        this.abilities = UpdatePlayer.abilitiesPerTypeAndLevel().get(AvatarClass).get(1);
+        this.abilities = new HashMap<>();
+        UpdatePlayer.abilitiesFor(AvatarClass, 1).forEach(this.abilities::put);
     }
 
     public String getAvatarClass() {

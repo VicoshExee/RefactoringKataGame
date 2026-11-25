@@ -5,7 +5,15 @@ import java.util.Random;
 
 public class UpdatePlayer {
 
-    private final static String[] objectList = {"Lookout Ring : Prevents surprise attacks","Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%", "Magic Charm : Magic +10 for 5 rounds", "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?", "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
+    private static final Random RANDOM = new Random();
+
+    private static final String[] objectList = {"Lookout Ring : Prevents surprise attacks",
+        "Scroll of Stupidity : INT-2 when applied to an enemy",
+        "Draupnir : Increases XP gained by 100%",
+        "Magic Charm : Magic +10 for 5 rounds",
+        "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?",
+        "Combat Edge : Well, that's an edge",
+        "Holy Elixir : Recover your HP"
     };
 
     public static HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel() {
@@ -40,7 +48,6 @@ public class UpdatePlayer {
 
         abilitiesPerTypeAndLevel.put("ADVENTURER", adventurerMap);
 
-
         HashMap<Integer, HashMap<String, Integer>> archerMap = new HashMap<>();
         HashMap<String, Integer> archerLevel1 = new HashMap<>();
         archerLevel1.put("INT", 1);
@@ -67,7 +74,6 @@ public class UpdatePlayer {
         archerMap.put(5, archerLevel5);
 
         abilitiesPerTypeAndLevel.put("ARCHER", archerMap);
-
 
         HashMap<Integer, HashMap<String, Integer>> dwarf = new HashMap<>();
         HashMap<String, Integer> dwarfLevel1 = new HashMap<>();
@@ -103,64 +109,35 @@ public class UpdatePlayer {
         player.xp += xp;
         int newLevel = player.retrieveLevel();
 
-        if (newLevel != currentLevel) {
-            // Player leveled-up!
-            // Give a random object
-            ;
-            Random random = new Random();
-            player.inventory.add(objectList[random.nextInt(objectList.length - 0) + 0]);
-
-            // Add/upgrade abilities to player
-            HashMap<String, Integer> abilities = abilitiesPerTypeAndLevel().get(player.getAvatarClass()).get(newLevel);
-            abilities.forEach((ability, level) -> {
-                player.abilities.put(ability, abilities.get(ability));
-            });
-            return true;
+        if (newLevel == currentLevel) {
+            return false;
         }
-        return false;
+
+        player.inventory.add(objectList[RANDOM.nextInt(objectList.length)]);
+        player.abilities.putAll(abilitiesPerTypeAndLevel().get(player.getAvatarClass()).get(newLevel));
+        return true;
     }
 
-    // majFinDeTour met à jour les points de vie
     public static void majFinDeTour(player player) {
-        if(player.currenthealthpoints == 0) {
+        if (player.currenthealthpoints == 0) {
             System.out.println("Le joueur est KO !");
             return;
         }
 
-        if(player.currenthealthpoints < player.healthpoints/2) {
-            if(!player.getAvatarClass().equals("ADVENTURER")) {
-                if(player.getAvatarClass().equals("DWARF")) {
-                    if(player.inventory.contains("Holy Elixir")) {
-                        player.currenthealthpoints+=1;
-                    }
-                    player.currenthealthpoints+=1;
-                } else if(player.getAvatarClass().equals("ADVENTURER")) {
-                    player.currenthealthpoints+=2;
-                }
-
-
-                if(player.getAvatarClass().equals("ARCHER")) {
-                    player.currenthealthpoints+=1;
-                    if(player.inventory.contains("Magic Bow")) {
-                        player.currenthealthpoints+=player.currenthealthpoints/8-1;
-                    }
-                }
-            } else {
-                player.currenthealthpoints+=2;
-                if(player.retrieveLevel() < 3) {
-                    player.currenthealthpoints-=1;
-                }
-            }
-        } else if(player.currenthealthpoints >= player.healthpoints/2){
-            if(player.currenthealthpoints >= player.healthpoints) {
-                player.currenthealthpoints = player.healthpoints;
-                return;
-            }
+        if (player.currenthealthpoints < player.healthpoints / 2) {
+            player.currenthealthpoints += healAmount(player);
         }
 
+        player.currenthealthpoints = Math.min(player.currenthealthpoints, player.healthpoints);
+    }
 
-        if(player.currenthealthpoints >= player.healthpoints) {
-            player.currenthealthpoints = player.healthpoints;
-        }
+    private static int healAmount(player player) {
+        int current = player.currenthealthpoints;
+        return switch (player.getAvatarClass()) {
+            case "DWARF" -> player.inventory.contains("Holy Elixir") ? 2 : 1;
+            case "ARCHER" -> player.inventory.contains("Magic Bow") ? (current + 1) / 8 : 1;
+            case "ADVENTURER" -> player.retrieveLevel() < 3 ? 1 : 2;
+            default -> 0;
+        };
     }
 }

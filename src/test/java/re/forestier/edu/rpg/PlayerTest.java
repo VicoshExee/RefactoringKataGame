@@ -12,14 +12,11 @@ class PlayerTest {
         return new player("Florian", "Grognak", classe, 100, new ArrayList<>());
     }
 
-    // Crée un joueur avec une XP donnée et renvoie son niveau
     private int niveauPourXp(int xp) {
         player p = newPlayer("ARCHER");
         p.xp = xp;
         return p.retrieveLevel();
     }
-
-    // ---------- removeMoney ----------
 
     @Test
     void removeMoney_peutDescendreExactementAZero() {
@@ -40,8 +37,6 @@ class PlayerTest {
         p.removeMoney(30);
         assertThat(p.money, is(70));
     }
-
-    // ---------- Constructeur ----------
 
     @Test
     void constructeur_classeValide_remplitLesChamps() {
@@ -86,8 +81,6 @@ class PlayerTest {
 
     @Test
     void constructeur_adventurer_capacitesNiveau1() {
-        // Comportement ACTUEL (buggé) : les valeurs du niveau 2 (INT=2, CHA=3)
-        // écrasent celles du niveau 1 dans abilitiesPerTypeAndLevel()
         player p = newPlayer("ADVENTURER");
         assertThat(p.abilities.get("INT"), is(2));
         assertThat(p.abilities.get("DEF"), is(1));
@@ -95,8 +88,6 @@ class PlayerTest {
         assertThat(p.abilities.get("CHA"), is(3));
         assertThat(p.abilities.size(), is(4));
     }
-
-    // ---------- addMoney ----------
 
     @Test
     void addMoney_ajouteLeMontant() {
@@ -111,8 +102,6 @@ class PlayerTest {
         p.addMoney(0);
         assertThat(p.money, is(100));
     }
-
-    // ---------- retrieveLevel (chaque seuil, des deux côtés) ----------
 
     @Test
     void retrieveLevel_niveau1() {
@@ -143,8 +132,6 @@ class PlayerTest {
         assertThat(niveauPourXp(111), is(5));
         assertThat(niveauPourXp(1000), is(5));
     }
-
-    // ---------- getXp ----------
 
     @Test
     void getXp_renvoieLXp() {

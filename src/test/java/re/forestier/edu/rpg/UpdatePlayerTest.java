@@ -13,15 +13,12 @@ class UpdatePlayerTest {
         return new player("Florian", "Grognak", classe, 100, new ArrayList<>());
     }
 
-    // Prépare un joueur pour majFinDeTour
     private player joueurAvecPv(String classe, int pvActuels, int pvMax) {
         player p = newPlayer(classe);
         p.currenthealthpoints = pvActuels;
         p.healthpoints = pvMax;
         return p;
     }
-
-    // =============== addXp ===============
 
     @Test
     void addXp_sansChangementDeNiveau_renvoieFalse() {
@@ -47,17 +44,17 @@ class UpdatePlayerTest {
         UpdatePlayer.addXp(p, 10);
         assertThat(p.abilities.get("DEF"), is(1));
         assertThat(p.abilities.get("CHA"), is(2));
-        assertThat(p.abilities.get("VIS"), is(3)); // inchangé
+        assertThat(p.abilities.get("VIS"), is(3));
     }
 
     @Test
     void addXp_archerProgressionJusquAuNiveau5() {
         player p = newPlayer("ARCHER");
-        UpdatePlayer.addXp(p, 27);   // niveau 3
+        UpdatePlayer.addXp(p, 27); 
         assertThat(p.abilities.get("ATK"), is(3));
-        UpdatePlayer.addXp(p, 30);   // 57 -> niveau 4
+        UpdatePlayer.addXp(p, 30); 
         assertThat(p.abilities.get("DEF"), is(2));
-        UpdatePlayer.addXp(p, 54);   // 111 -> niveau 5
+        UpdatePlayer.addXp(p, 54); 
         assertThat(p.abilities.get("ATK"), is(4));
         assertThat(p.inventory.size(), is(3));
     }
@@ -72,7 +69,6 @@ class UpdatePlayerTest {
 
     @Test
     void addXp_adventurerNiveau2_capacitesInchangees_bugActuel() {
-        // BUG connu : le niveau 2 de l'aventurier ne change rien
         player p = newPlayer("ADVENTURER");
         boolean aMonte = UpdatePlayer.addXp(p, 10);
         assertThat(aMonte, is(true));
@@ -92,14 +88,12 @@ class UpdatePlayerTest {
     @Test
     void addXp_sautDePlusieursNiveaux_seulLeDernierNiveauEstApplique() {
         player p = newPlayer("ARCHER");
-        UpdatePlayer.addXp(p, 111);  // niveau 1 -> 5 d'un coup
+        UpdatePlayer.addXp(p, 111);  
         assertThat(p.retrieveLevel(), is(5));
-        assertThat(p.inventory.size(), is(1));           // un seul objet
-        assertThat(p.abilities.get("ATK"), is(4));       // niveau 5 appliqué
-        assertThat(p.abilities.get("DEF"), nullValue()); // niveaux 2 et 4 sautés
+        assertThat(p.inventory.size(), is(1));   
+        assertThat(p.abilities.get("ATK"), is(4));
+        assertThat(p.abilities.get("DEF"), nullValue());
     }
-
-    // =============== majFinDeTour ===============
 
     @Test
     void majFinDeTour_joueurKO_rienNeChange() {
@@ -112,12 +106,12 @@ class UpdatePlayerTest {
     void majFinDeTour_joueurKO_afficheUnMessage() {
         PrintStream consoleOriginale = System.out;
         ByteArrayOutputStream sortie = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(sortie));   // on capture la console
+        System.setOut(new PrintStream(sortie));
         try {
             player p = joueurAvecPv("DWARF", 0, 100);
             UpdatePlayer.majFinDeTour(p);
         } finally {
-            System.setOut(consoleOriginale);      // on la remet toujours en place
+            System.setOut(consoleOriginale);
         }
         assertThat(sortie.toString(), containsString("Le joueur est KO !"));
     }
@@ -146,7 +140,6 @@ class UpdatePlayerTest {
 
     @Test
     void majFinDeTour_archerAvecMagicBow_bonusSupplementaire() {
-        // 40 + 1 = 41, puis 41 + (41/8 - 1) = 41 + 4 = 45
         player p = joueurAvecPv("ARCHER", 40, 100);
         p.inventory.add("Magic Bow");
         UpdatePlayer.majFinDeTour(p);
@@ -155,7 +148,6 @@ class UpdatePlayerTest {
 
     @Test
     void majFinDeTour_adventurerNiveauInferieurA3_gagne1() {
-        // +2 puis -1 car niveau < 3
         player p = joueurAvecPv("ADVENTURER", 40, 100);
         UpdatePlayer.majFinDeTour(p);
         assertThat(p.currenthealthpoints, is(41));
@@ -164,7 +156,7 @@ class UpdatePlayerTest {
     @Test
     void majFinDeTour_adventurerNiveau3_gagne2() {
         player p = joueurAvecPv("ADVENTURER", 40, 100);
-        p.xp = 27; // niveau 3
+        p.xp = 27;
         UpdatePlayer.majFinDeTour(p);
         assertThat(p.currenthealthpoints, is(42));
     }
@@ -192,8 +184,6 @@ class UpdatePlayerTest {
 
     @Test
     void majFinDeTour_soinQuiDepasseLeMax_plafonne() {
-        // Cas artificiel : seul moyen d'atteindre le plafonnement final
-        // pvMax = 0, pv = -1 -> le nain soigne de 2 -> 1, puis ramené à 0
         player p = joueurAvecPv("DWARF", -1, 0);
         p.inventory.add("Holy Elixir");
         UpdatePlayer.majFinDeTour(p);

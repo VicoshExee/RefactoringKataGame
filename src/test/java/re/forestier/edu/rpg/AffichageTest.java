@@ -10,7 +10,7 @@ class AffichageTest {
     @Test
     void afficherJoueur_contientToutesLesInfos() {
         player p = new player("Florian", "Grognak", "ARCHER", 100, new ArrayList<>());
-        p.xp = 12; // niveau 2
+        p.xp = 12;
         p.inventory.add("Magic Bow");
 
         String affichage = Affichage.afficherJoueur(p);
@@ -32,7 +32,6 @@ class AffichageTest {
 
     @Test
     void constructeursParDefaut() {
-        // Couvre les constructeurs implicites des classes utilitaires
         assertThat(new Affichage(), notNullValue());
         assertThat(new UpdatePlayer(), notNullValue());
     }

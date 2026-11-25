@@ -18,9 +18,19 @@ public class Player {
     public HashMap<String, Integer> abilities;
     public ArrayList<String> inventory;
 
+    /**
+     * XP nécessaire pour atteindre les niveaux 2 à 5.
+     * Formule : (niveau - 1) * 10 + (niveau * seuil précédent) / 4.
+     */
     private static final int[] LEVEL_THRESHOLDS = {10, 27, 57, 111};
     private static final Set<String> VALID_CLASSES = Set.of("ARCHER", "ADVENTURER", "DWARF");
 
+    /**
+     * Si la classe n'est pas ARCHER, ADVENTURER ou DWARF, le joueur n'est pas
+     * initialisé : tous ses champs restent à null.
+     * Les capacités de niveau 1 sont copiées élément par élément pour conserver
+     * l'ordre d'affichage attendu par GlobalTest.
+     */
     public Player(String playerName, String avatarName, String avatarClass, int money, ArrayList<String> inventory) {
         if (!VALID_CLASSES.contains(avatarClass)) {
             return;
@@ -39,6 +49,9 @@ public class Player {
         return avatarClass;
     }
 
+    /**
+     * Lève une IllegalArgumentException si le joueur n'a pas assez d'argent.
+     */
     public void removeMoney(int amount) {
         if (money - amount < 0) {
             throw new IllegalArgumentException("Player can't have a negative money!");
@@ -50,6 +63,9 @@ public class Player {
         money += amount;
     }
 
+    /**
+     * Le niveau va de 1 à 5 ; il est calculé à partir de l'expérience totale.
+     */
     public int retrieveLevel() {
         int level = 1;
         for (int threshold : LEVEL_THRESHOLDS) {

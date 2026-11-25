@@ -41,10 +41,19 @@ public class UpdatePlayer {
         )
     );
 
+    /**
+     * Chaque niveau ne liste que les capacités ajoutées ou améliorées à ce niveau :
+     * elles s'ajoutent à celles déjà acquises (une valeur existante est remplacée).
+     */
     public static Map<String, Integer> abilitiesFor(String avatarClass, int level) {
         return ABILITIES_PER_CLASS_AND_LEVEL.get(avatarClass).get(level);
     }
 
+    /**
+     * Renvoie true si le joueur change de niveau. Il reçoit alors un objet aléatoire
+     * et les capacités de son nouveau niveau : seulement celles du dernier niveau
+     * atteint s'il en saute plusieurs.
+     */
     public static boolean addXp(Player player, int xp) {
         int currentLevel = player.retrieveLevel();
         player.xp += xp;
@@ -59,6 +68,10 @@ public class UpdatePlayer {
         return true;
     }
 
+    /**
+     * Un joueur sous la moitié de ses PV est soigné selon sa classe, puis ses PV
+     * sont plafonnés à leur maximum. Un joueur à 0 PV est KO et n'est pas soigné.
+     */
     public static void endofTurn(Player player) {
         if (player.currentHealthPoints == 0) {
             System.out.println("Le joueur est KO !");
@@ -72,6 +85,10 @@ public class UpdatePlayer {
         player.currentHealthPoints = Math.min(player.currentHealthPoints, player.healthPoints);
     }
 
+    /**
+     * Archer avec arc magique : +1 PV puis +(PV/8 - 1), soit (PV + 1) / 8 au total.
+     * Le cas default est inatteignable (classe toujours valide) mais exigé par le switch.
+     */
     private static int healAmount(Player player) {
         int current = player.currentHealthPoints;
         return switch (player.getAvatarClass()) {

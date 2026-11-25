@@ -4,6 +4,10 @@ public class Affichage {
 
     private static final String INDENT = "\n   ";
 
+    /**
+     * Les capacités sont affichées dans l'ordre de la HashMap du joueur (ordre non trié),
+     * ordre sur lequel repose GlobalTest.
+     */
     public static String displayPlayer(Player player) {
         StringBuilder sb = new StringBuilder();
 

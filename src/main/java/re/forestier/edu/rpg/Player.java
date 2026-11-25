@@ -24,6 +24,7 @@ public class Player {
      */
     private static final int[] LEVEL_THRESHOLDS = {10, 27, 57, 111};
     private static final Set<String> VALID_CLASSES = Set.of("ARCHER", "ADVENTURER", "DWARF","GOBLIN");
+    public static final int MAX_WEIGHT = 67;
 
     /**
      * Si la classe n'est pas ARCHER, ADVENTURER ou DWARF, le joueur n'est pas
@@ -65,6 +66,23 @@ public class Player {
     
     public boolean hasItem(String itemName) {
         return inventory.stream().anyMatch(item -> item.name().equals(itemName) == true);
+    }
+
+    public int currentWeight() {
+        int total = 0;
+        for (Item item : inventory) {
+            total = total + item.weight();
+        }
+        return total;
+    }
+
+    public boolean addItem(Item item) {
+        if (currentWeight() + item.weight() > MAX_WEIGHT) {
+            return false;
+        } else {
+            inventory.add(item);
+            return true;
+        }
     }
 
     /**

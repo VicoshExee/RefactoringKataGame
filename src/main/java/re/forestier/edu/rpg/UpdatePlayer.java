@@ -71,7 +71,7 @@ public class UpdatePlayer {
             return false;
         }
 
-        player.inventory.add(OBJECT_LIST.get(RANDOM.nextInt(OBJECT_LIST.size())));
+        player.addItem(OBJECT_LIST.get(RANDOM.nextInt(OBJECT_LIST.size())));
         player.abilities.putAll(abilitiesFor(player.getAvatarClass(), newLevel));
         return true;
     }

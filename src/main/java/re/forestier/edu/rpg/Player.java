@@ -85,6 +85,15 @@ public class Player {
         }
     }
 
+    public boolean sell(Item item) {
+        if (inventory.contains(item) == false) {
+            return false;
+        }
+        inventory.remove(item);
+        addMoney(item.sellPrice());
+        return true;
+    }
+
     /**
      * Le niveau va de 1 à 5 ; il est calculé à partir de l'expérience totale.
      */

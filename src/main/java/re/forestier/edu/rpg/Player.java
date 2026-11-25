@@ -23,7 +23,7 @@ public class Player {
      * Formule : (niveau - 1) * 10 + (niveau * seuil précédent) / 4.
      */
     private static final int[] LEVEL_THRESHOLDS = {10, 27, 57, 111};
-    private static final Set<String> VALID_CLASSES = Set.of("ARCHER", "ADVENTURER", "DWARF");
+    private static final Set<String> VALID_CLASSES = Set.of("ARCHER", "ADVENTURER", "DWARF","GOBLIN");
 
     /**
      * Si la classe n'est pas ARCHER, ADVENTURER ou DWARF, le joueur n'est pas

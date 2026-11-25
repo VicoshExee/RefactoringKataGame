@@ -38,6 +38,13 @@ public class UpdatePlayer {
             3, Map.of("ATK", 4),
             4, Map.of("DEF", 2),
             5, Map.of("CHA", 1)
+        ),
+        "GOBLIN", Map.of(
+            1, Map.of("INT", 2, "ATK", 2, "ALC", 1),
+            2, Map.of("ATK", 3, "ALC", 4),
+            3, Map.of("VIS", 1),
+            4, Map.of("DEF", 1),
+            5, Map.of("DEF", 2, "ATK", 4)
         )
     );
 

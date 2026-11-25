@@ -110,4 +110,12 @@ public class Player {
     public int getXp() {
         return this.xp;
     }
+    
+    public int xpToNextLevel() {
+        int level = retrieveLevel();
+        if (level > LEVEL_THRESHOLDS.length) {
+            return 0;
+        }
+        return LEVEL_THRESHOLDS[level - 1] - xp;
+    }
 }

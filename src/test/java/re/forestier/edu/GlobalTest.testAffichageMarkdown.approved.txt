@@ -1,0 +1,24 @@
+# 🧭 Gnognak le Barbare
+
+> **Aventurier** de niveau **2**, joué par *Florian*
+
+---
+
+## 📊 Statistiques
+
+| Niveau | XP totale | Prochain niveau | PV | Argent | Poids porté |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 2 | 20 | 7 XP | 0 / 0 | 200 | 0 / 67 |
+
+## 💪 Capacités
+
+| Capacité | Valeur |
+|:---|:---|
+| ATK | ■■■□□ 3 |
+| CHA | ■■■□□ 3 |
+| DEF | ■□□□□ 1 |
+| INT | ■■□□□ 2 |
+
+## 🎒 Inventaire
+
+*Aucun objet.*

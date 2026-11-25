@@ -11,7 +11,7 @@ class AffichageTest {
     void afficherJoueur_contientToutesLesInfos() {
         Player p = new Player("Florian", "Grognak", "ARCHER", 100, new ArrayList<>());
         p.xp = 12;
-        p.inventory.add("Magic Bow");
+        p.inventory.add(new Item("Magic Bow", "Arc enchanté", 3, 50));
 
         String affichage = Affichage.displayPlayer(p);
 
@@ -20,7 +20,7 @@ class AffichageTest {
         assertThat(affichage, containsString("Capacités :"));
         assertThat(affichage, containsString("   VIS : 3"));
         assertThat(affichage, containsString("Inventaire :"));
-        assertThat(affichage, endsWith("   Magic Bow"));
+        assertThat(affichage, endsWith("   Magic Bow : Arc enchanté"));
     }
 
     @Test

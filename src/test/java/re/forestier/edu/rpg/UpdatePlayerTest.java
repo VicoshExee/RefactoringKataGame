@@ -129,7 +129,7 @@ class UpdatePlayerTest {
     @Test
     void majFinDeTour_dwarfAvecHolyElixir_gagne2() {
         Player p = joueurAvecPv("DWARF", 40, 100);
-        p.inventory.add("Holy Elixir");
+        p.inventory.add(new Item("Holy Elixir", "Recover your HP", 1, 30));
         UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(42));
     }
@@ -144,7 +144,7 @@ class UpdatePlayerTest {
     @Test
     void majFinDeTour_archerAvecMagicBow_bonusSupplementaire() {
         Player p = joueurAvecPv("ARCHER", 40, 100);
-        p.inventory.add("Magic Bow");
+        p.inventory.add(new Item("Magic Bow", "Arc enchanté", 3, 50));
         UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(45));
     }
@@ -188,7 +188,7 @@ class UpdatePlayerTest {
     @Test
     void majFinDeTour_soinQuiDepasseLeMax_plafonne() {
         Player p = joueurAvecPv("DWARF", -1, 0);
-        p.inventory.add("Holy Elixir");
+        p.inventory.add(new Item("Holy Elixir", "Recover your HP", 1, 30));
         UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(0));
     }

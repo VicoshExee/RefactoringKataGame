@@ -16,7 +16,7 @@ public class Player {
     protected int xp;
 
     public HashMap<String, Integer> abilities;
-    public ArrayList<String> inventory;
+    public ArrayList<Item> inventory;
 
     /**
      * XP nécessaire pour atteindre les niveaux 2 à 5.
@@ -24,6 +24,7 @@ public class Player {
      */
     private static final int[] LEVEL_THRESHOLDS = {10, 27, 57, 111};
     private static final Set<String> VALID_CLASSES = Set.of("ARCHER", "ADVENTURER", "DWARF","GOBLIN");
+    public static final int MAX_WEIGHT = 67;
 
     /**
      * Si la classe n'est pas ARCHER, ADVENTURER ou DWARF, le joueur n'est pas
@@ -31,7 +32,7 @@ public class Player {
      * Les capacités de niveau 1 sont copiées élément par élément pour conserver
      * l'ordre d'affichage attendu par GlobalTest.
      */
-    public Player(String playerName, String avatarName, String avatarClass, int money, ArrayList<String> inventory) {
+    public Player(String playerName, String avatarName, String avatarClass, int money, ArrayList<Item> inventory) {
         if (!VALID_CLASSES.contains(avatarClass)) {
             return;
         }
@@ -61,6 +62,36 @@ public class Player {
 
     public void addMoney(int amount) {
         money += amount;
+    }
+    
+    public boolean hasItem(String itemName) {
+        return inventory.stream().anyMatch(item -> item.name().equals(itemName) == true);
+    }
+
+    public int currentWeight() {
+        int total = 0;
+        for (Item item : inventory) {
+            total = total + item.weight();
+        }
+        return total;
+    }
+
+    public boolean addItem(Item item) {
+        if (currentWeight() + item.weight() > MAX_WEIGHT) {
+            return false;
+        } else {
+            inventory.add(item);
+            return true;
+        }
+    }
+
+    public boolean sell(Item item) {
+        if (inventory.contains(item) == false) {
+            return false;
+        }
+        inventory.remove(item);
+        addMoney(item.sellPrice());
+        return true;
     }
 
     /**

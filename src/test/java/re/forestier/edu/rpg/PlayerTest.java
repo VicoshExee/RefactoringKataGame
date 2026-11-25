@@ -148,4 +148,72 @@ class PlayerTest {
         assertThat(p.abilities.get("ALC"), is(1));
         assertThat(p.abilities.size(), is(3));
     }
+
+    @Test
+    void hasItem_objetPresent_renvoieTrue() {
+        Player p = newPlayer("ARCHER");
+        p.inventory.add(new Item("Magic Bow", "Arc enchanté", 3, 50));
+        assertThat(p.hasItem("Magic Bow"), is(true));
+    }
+
+    @Test
+    void hasItem_objetAbsent_renvoieFalse() {
+        Player p = newPlayer("ARCHER");
+        assertThat(p.hasItem("Magic Bow"), is(false));
+    }
+
+    @Test
+    void currentWeight_additionneLesPoids() {
+        Player p = newPlayer("ARCHER");
+        p.addItem(new Item("Épée", "Tranchante", 10, 20));
+        p.addItem(new Item("Bouclier", "Solide", 15, 30));
+        assertThat(p.currentWeight(), is(25));
+    }
+
+    @Test
+    void addItem_sousLePoidsMax_ajouteLObjet() {
+        Player p = newPlayer("ARCHER");
+        boolean ajoute = p.addItem(new Item("Épée", "Tranchante", 10, 20));
+        assertThat(ajoute, is(true));
+        assertThat(p.inventory.size(), is(1));
+    }
+
+    @Test
+    void addItem_exactementAuPoidsMax_ajouteLObjet() {
+        Player p = newPlayer("ARCHER");
+        boolean ajoute = p.addItem(new Item("Enclume", "Très lourde", Player.MAX_WEIGHT, 5));
+        assertThat(ajoute, is(true));
+    }
+
+    @Test
+    void addItem_depasseLePoidsMax_echoue() {
+        Player p = newPlayer("ARCHER");
+        p.addItem(new Item("Enclume", "Très lourde", Player.MAX_WEIGHT, 5));
+        boolean ajoute = p.addItem(new Item("Plume", "Légère", 1, 1));
+        assertThat(ajoute, is(false));
+        assertThat(p.inventory.size(), is(1));
+    }
+
+    @Test
+    void sell_objetPresent_retireLObjetEtAjouteLaMoitieDeSaValeur() {
+        Player p = newPlayer("ARCHER");
+        Item epee = new Item("Épée", "Tranchante", 10, 20);
+        p.addItem(epee);
+
+        boolean vendu = p.sell(epee);
+
+        assertThat(vendu, is(true));
+        assertThat(p.inventory, is(empty()));
+        assertThat(p.money, is(110));
+    }
+
+    @Test
+    void sell_objetAbsent_echoue() {
+        Player p = newPlayer("ARCHER");
+
+        boolean vendu = p.sell(new Item("Épée", "Tranchante", 10, 20));
+
+        assertThat(vendu, is(false));
+        assertThat(p.money, is(100));
+    }
 }

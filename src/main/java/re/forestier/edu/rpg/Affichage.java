@@ -4,7 +4,7 @@ public class Affichage {
 
     private static final String INDENT = "\n   ";
 
-    public static String afficherJoueur(Player player) {
+    public static String displayPlayer(Player player) {
         StringBuilder sb = new StringBuilder();
 
         sb.append("Joueur ").append(player.avatarName)

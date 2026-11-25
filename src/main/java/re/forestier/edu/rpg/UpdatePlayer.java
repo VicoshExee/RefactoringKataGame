@@ -7,7 +7,7 @@ public class UpdatePlayer {
 
     private static final Random RANDOM = new Random();
 
-    private static final String[] objectList = {
+    private static final String[] OBJECT_LIST = {
         "Lookout Ring : Prevents surprise attacks",
         "Scroll of Stupidity : INT-2 when applied to an enemy",
         "Draupnir : Increases XP gained by 100%",
@@ -54,12 +54,12 @@ public class UpdatePlayer {
             return false;
         }
 
-        player.inventory.add(objectList[RANDOM.nextInt(objectList.length)]);
+        player.inventory.add(OBJECT_LIST[RANDOM.nextInt(OBJECT_LIST.length)]);
         player.abilities.putAll(abilitiesFor(player.getAvatarClass(), newLevel));
         return true;
     }
 
-    public static void majFinDeTour(Player player) {
+    public static void endofTurn(Player player) {
         if (player.currentHealthPoints == 0) {
             System.out.println("Le joueur est KO !");
             return;

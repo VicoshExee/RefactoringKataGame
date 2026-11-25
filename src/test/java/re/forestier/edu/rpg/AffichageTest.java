@@ -13,7 +13,7 @@ class AffichageTest {
         p.xp = 12;
         p.inventory.add("Magic Bow");
 
-        String affichage = Affichage.afficherJoueur(p);
+        String affichage = Affichage.displayPlayer(p);
 
         assertThat(affichage, startsWith("Joueur Grognak joué par Florian"));
         assertThat(affichage, containsString("Niveau : 2 (XP totale : 12)"));
@@ -26,7 +26,7 @@ class AffichageTest {
     @Test
     void afficherJoueur_inventaireVide_finitParInventaire() {
         Player p = new Player("Florian", "Grognak", "DWARF", 100, new ArrayList<>());
-        String affichage = Affichage.afficherJoueur(p);
+        String affichage = Affichage.displayPlayer(p);
         assertThat(affichage, endsWith("Inventaire :"));
     }
 

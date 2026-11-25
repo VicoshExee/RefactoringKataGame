@@ -18,6 +18,6 @@ public class GlobalTest {
         UpdatePlayer.addXp(player, 20);
         player.inventory = new ArrayList<>();
 
-        verify(Affichage.afficherJoueur(player));
+        verify(Affichage.displayPlayer(player));
     }
 }

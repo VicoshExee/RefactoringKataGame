@@ -98,7 +98,7 @@ class UpdatePlayerTest {
     @Test
     void majFinDeTour_joueurKO_rienNeChange() {
         Player p = joueurAvecPv("DWARF", 0, 100);
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(0));
     }
 
@@ -109,7 +109,7 @@ class UpdatePlayerTest {
         System.setOut(new PrintStream(sortie));
         try {
             Player p = joueurAvecPv("DWARF", 0, 100);
-            UpdatePlayer.majFinDeTour(p);
+            UpdatePlayer.endofTurn(p);
         } finally {
             System.setOut(consoleOriginale);
         }
@@ -119,7 +119,7 @@ class UpdatePlayerTest {
     @Test
     void majFinDeTour_dwarfSousLaMoitie_gagne1() {
         Player p = joueurAvecPv("DWARF", 40, 100);
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(41));
     }
 
@@ -127,14 +127,14 @@ class UpdatePlayerTest {
     void majFinDeTour_dwarfAvecHolyElixir_gagne2() {
         Player p = joueurAvecPv("DWARF", 40, 100);
         p.inventory.add("Holy Elixir");
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(42));
     }
 
     @Test
     void majFinDeTour_archerSousLaMoitie_gagne1() {
         Player p = joueurAvecPv("ARCHER", 40, 100);
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(41));
     }
 
@@ -142,14 +142,14 @@ class UpdatePlayerTest {
     void majFinDeTour_archerAvecMagicBow_bonusSupplementaire() {
         Player p = joueurAvecPv("ARCHER", 40, 100);
         p.inventory.add("Magic Bow");
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(45));
     }
 
     @Test
     void majFinDeTour_adventurerNiveauInferieurA3_gagne1() {
         Player p = joueurAvecPv("ADVENTURER", 40, 100);
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(41));
     }
 
@@ -157,28 +157,28 @@ class UpdatePlayerTest {
     void majFinDeTour_adventurerNiveau3_gagne2() {
         Player p = joueurAvecPv("ADVENTURER", 40, 100);
         p.xp = 27;
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(42));
     }
 
     @Test
     void majFinDeTour_exactementLaMoitie_rienNeChange() {
         Player p = joueurAvecPv("DWARF", 50, 100);
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(50));
     }
 
     @Test
     void majFinDeTour_auDessusDuMax_ramenerAuMax() {
         Player p = joueurAvecPv("DWARF", 120, 100);
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(100));
     }
 
     @Test
     void majFinDeTour_exactementAuMax_resteAuMax() {
         Player p = joueurAvecPv("DWARF", 100, 100);
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(100));
     }
 
@@ -186,7 +186,7 @@ class UpdatePlayerTest {
     void majFinDeTour_soinQuiDepasseLeMax_plafonne() {
         Player p = joueurAvecPv("DWARF", -1, 0);
         p.inventory.add("Holy Elixir");
-        UpdatePlayer.majFinDeTour(p);
+        UpdatePlayer.endofTurn(p);
         assertThat(p.currentHealthPoints, is(0));
     }
 }

@@ -148,4 +148,17 @@ class PlayerTest {
         assertThat(p.abilities.get("ALC"), is(1));
         assertThat(p.abilities.size(), is(3));
     }
+
+    @Test
+    void hasItem_objetPresent_renvoieTrue() {
+        Player p = newPlayer("ARCHER");
+        p.inventory.add(new Item("Magic Bow", "Arc enchanté", 3, 50));
+        assertThat(p.hasItem("Magic Bow"), is(true));
+    }
+
+    @Test
+    void hasItem_objetAbsent_renvoieFalse() {
+        Player p = newPlayer("ARCHER");
+        assertThat(p.hasItem("Magic Bow"), is(false));
+    }
 }

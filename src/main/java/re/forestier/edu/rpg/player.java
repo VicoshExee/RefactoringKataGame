@@ -47,13 +47,11 @@ public class player {
         money = money + (value != null ? value : 0);
     }
     public int retrieveLevel() {
-        // (lvl-1) * 10 + round((lvl * xplvl-1)/4)
         HashMap<Integer, Integer> levels = new HashMap<>();
-        levels.put(2,10); // 1*10 + ((2*0)/4)
-        levels.put(3,27); // 2*10 + ((3*10)/4)
-        levels.put(4,57); // 3*10 + ((4*27)/4)
-        levels.put(5,111); // 4*10 + ((5*57)/4)
-        //TODO : ajouter les prochains niveaux
+        levels.put(2,10);
+        levels.put(3,27);
+        levels.put(4,57);
+        levels.put(5,111);
 
         if (xp < levels.get(2)) {
             return 1;

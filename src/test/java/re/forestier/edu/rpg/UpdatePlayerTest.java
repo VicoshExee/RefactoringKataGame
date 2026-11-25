@@ -67,14 +67,17 @@ class UpdatePlayerTest {
         assertThat(p.abilities.get("ALC"), is(5));
     }
 
-    @Test
-    void addXp_adventurerNiveau2_capacitesInchangees_bugActuel() {
+        @Test
+    void addXp_adventurerNiveau2_metAJourLesCapacites() {
         Player p = newPlayer("ADVENTURER");
+        assertThat(p.abilities.get("INT"), is(1));
+        assertThat(p.abilities.get("CHA"), is(2));
+
         boolean aMonte = UpdatePlayer.addXp(p, 10);
+
         assertThat(aMonte, is(true));
         assertThat(p.abilities.get("INT"), is(2));
         assertThat(p.abilities.get("CHA"), is(3));
-        assertThat(p.abilities.size(), is(4));
     }
 
     @Test

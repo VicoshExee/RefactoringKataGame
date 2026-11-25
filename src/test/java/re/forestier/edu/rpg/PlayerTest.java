@@ -79,13 +79,13 @@ class PlayerTest {
         assertThat(p.abilities.size(), is(3));
     }
 
-    @Test
+        @Test
     void constructeur_adventurer_capacitesNiveau1() {
         Player p = newPlayer("ADVENTURER");
-        assertThat(p.abilities.get("INT"), is(2));
+        assertThat(p.abilities.get("INT"), is(1));
         assertThat(p.abilities.get("DEF"), is(1));
         assertThat(p.abilities.get("ATK"), is(3));
-        assertThat(p.abilities.get("CHA"), is(3));
+        assertThat(p.abilities.get("CHA"), is(2));
         assertThat(p.abilities.size(), is(4));
     }
 
